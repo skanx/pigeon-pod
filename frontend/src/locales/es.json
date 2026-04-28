@@ -470,5 +470,9 @@
   "notification_email_test_success": "Correo de prueba enviado correctamente.",
   "notification_webhook_enable_before_test": "Habilita la notificación por Webhook antes de enviar una solicitud de prueba.",
   "notification_webhook_test_success": "Webhook de prueba enviado correctamente.",
-  "notification_config_saved": "La configuración de notificaciones se ha guardado."
+  "notification_config_saved": "La configuración de notificaciones se ha guardado.",
+  "played": "Escuchado",
+  "mark_as_played": "Marcar como escuchado",
+  "mark_as_unplayed": "Marcar como no escuchado",
+  "episode_mark_played_failed": "Error al actualizar el estado de escucha"
 }

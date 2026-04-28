@@ -470,5 +470,9 @@
   "notification_email_test_success": "Test-E-Mail erfolgreich gesendet.",
   "notification_webhook_enable_before_test": "Aktivieren Sie die Webhook-Benachrichtigung, bevor Sie eine Testanfrage senden.",
   "notification_webhook_test_success": "Test-Webhook erfolgreich gesendet.",
-  "notification_config_saved": "Benachrichtigungskonfiguration gespeichert."
+  "notification_config_saved": "Benachrichtigungskonfiguration gespeichert.",
+  "played": "Gehört",
+  "mark_as_played": "Als gehört markieren",
+  "mark_as_unplayed": "Als ungehört markieren",
+  "episode_mark_played_failed": "Fehler beim Aktualisieren des Hörstatus"
 }

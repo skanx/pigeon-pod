@@ -470,5 +470,9 @@
   "notification_email_test_success": "테스트 이메일을 성공적으로 보냈습니다.",
   "notification_webhook_enable_before_test": "테스트 요청을 보내기 전에 Webhook 알림을 활성화하세요.",
   "notification_webhook_test_success": "테스트 Webhook을 성공적으로 보냈습니다.",
-  "notification_config_saved": "알림 설정이 저장되었습니다."
+  "notification_config_saved": "알림 설정이 저장되었습니다.",
+  "played": "재생됨",
+  "mark_as_played": "재생됨으로 표시",
+  "mark_as_unplayed": "미재생으로 표시",
+  "episode_mark_played_failed": "재생 상태 업데이트에 실패했습니다"
 }

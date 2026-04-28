@@ -349,6 +349,7 @@ public class EpisodeService {
       episode.setNextRetryAt(null);
       episode.setFailureNotifiedAt(null);
       episode.setErrorLog(null);
+      episode.setPlayed(true);
       return episodeMapper.updateById(episode);
     }
 
@@ -382,7 +383,19 @@ public class EpisodeService {
     episode.setNextRetryAt(null);
     episode.setFailureNotifiedAt(null);
     episode.setErrorLog(null);
+    episode.setPlayed(true);
     return episodeMapper.updateById(episode);
+  }
+
+  public void setEpisodePlayed(String id, boolean played) {
+    Episode episode = episodeMapper.selectById(id);
+    if (episode == null) {
+      log.error("Episode not found with id: {}", id);
+      throw new BusinessException(messageSource.getMessage("episode.not.found",
+          new Object[]{id}, LocaleContextHolder.getLocale()));
+    }
+    episode.setPlayed(played);
+    episodeMapper.updateById(episode);
   }
 
   @Transactional

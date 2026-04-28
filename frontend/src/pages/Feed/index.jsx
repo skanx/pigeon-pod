@@ -44,6 +44,8 @@ import {
   IconHeadphones,
   IconSearch,
   IconShare3,
+  IconEye,
+  IconEyeOff,
 } from '@tabler/icons-react';
 import {
   API,
@@ -707,10 +709,39 @@ const FeedDetail = () => {
     setEpisodes((prevEpisodes) =>
       prevEpisodes.map((episode) =>
         episode.id === episodeId
-          ? { ...episode, downloadStatus: 'READY', errorLog: null }
+          ? { ...episode, downloadStatus: 'READY', errorLog: null, played: true }
           : episode,
       ),
     );
+  };
+
+  const togglePlayed = async (episodeId, currentPlayed) => {
+    const newPlayed = !currentPlayed;
+    setEpisodes((prevEpisodes) =>
+      prevEpisodes.map((episode) =>
+        episode.id === episodeId ? { ...episode, played: newPlayed } : episode,
+      ),
+    );
+    try {
+      const response = await API.patch(
+        `/api/episode/${episodeId}/played?played=${newPlayed}`,
+      );
+      if (response.data.code !== 200) {
+        setEpisodes((prevEpisodes) =>
+          prevEpisodes.map((episode) =>
+            episode.id === episodeId ? { ...episode, played: currentPlayed } : episode,
+          ),
+        );
+        showError(t('episode_mark_played_failed'));
+      }
+    } catch {
+      setEpisodes((prevEpisodes) =>
+        prevEpisodes.map((episode) =>
+          episode.id === episodeId ? { ...episode, played: currentPlayed } : episode,
+        ),
+      );
+      showError(t('episode_mark_played_failed'));
+    }
   };
 
   const retryEpisode = async (episodeId) => {
@@ -1254,22 +1285,28 @@ const FeedDetail = () => {
 
                     <Stack gap="xs" style={{ flex: 1, minWidth: 0 }}>
                       <Group justify="space-between">
-                        <Text
-                          component="a"
-                          href={buildEpisodeSourceUrl(feed?.source, episode.id)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          fw={600}
-                          size={isSmallScreen ? 'sm' : 'md'}
-                          lineClamp={1}
-                          w="90%"
-                          title={episode.title}
-                          c="inherit"
-                          styles={{cursor: 'pointer'}}
-                        >
-                          {episode.title}
-                        </Text>
-                        <Text size="sm">
+                        <Group gap="xs" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
+                          <Text
+                            component="a"
+                            href={buildEpisodeSourceUrl(feed?.source, episode.id)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            fw={600}
+                            size={isSmallScreen ? 'sm' : 'md'}
+                            lineClamp={1}
+                            title={episode.title}
+                            c={episode.played ? 'dimmed' : 'inherit'}
+                            styles={{cursor: 'pointer'}}
+                          >
+                            {episode.title}
+                          </Text>
+                          {episode.played ? (
+                            <Badge color="teal" variant="light" size="xs" radius="sm" style={{ flexShrink: 0 }}>
+                              {t('played')}
+                            </Badge>
+                          ) : null}
+                        </Group>
+                        <Text size="sm" style={{ flexShrink: 0 }}>
                           {episode.publishedAt
                             ? formatDateWithPattern(episode.publishedAt, dateFormat)
                             : t('unknown_date')}
@@ -1342,6 +1379,21 @@ const FeedDetail = () => {
                               {t('save', { defaultValue: 'Save' })}
                             </Button>
                           ) : null}
+                          <Tooltip
+                            label={episode.played ? t('mark_as_unplayed') : t('mark_as_played')}
+                            withArrow
+                            transitionProps={{ duration: 200 }}
+                          >
+                            <Button
+                              size="compact-xs"
+                              variant={episode.played ? 'filled' : 'outline'}
+                              color="teal"
+                              onClick={() => togglePlayed(episode.id, episode.played)}
+                              leftSection={episode.played ? <IconEyeOff size={16} /> : <IconEye size={16} />}
+                            >
+                              {episode.played ? t('mark_as_unplayed') : t('mark_as_played')}
+                            </Button>
+                          </Tooltip>
                           {episode.downloadStatus === 'READY' ? (
                             <Button
                               size="compact-xs"

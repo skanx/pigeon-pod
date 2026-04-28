@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -94,6 +95,12 @@ public class EpisodeController {
   @GetMapping("/share/{id}")
   public SaResult getEpisodeShareUrl(@PathVariable String id) {
     return SaResult.data(publicEpisodeService.generateShareUrl(id));
+  }
+
+  @PatchMapping("/{id}/played")
+  public SaResult setEpisodePlayed(@PathVariable String id, @RequestParam boolean played) {
+    episodeService.setEpisodePlayed(id, played);
+    return SaResult.ok();
   }
 
 }

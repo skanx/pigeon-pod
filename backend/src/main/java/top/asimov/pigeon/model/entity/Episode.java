@@ -47,6 +47,7 @@ public class Episode {
   private LocalDateTime failureNotifiedAt;
   @TableField(updateStrategy = FieldStrategy.ALWAYS)
   private LocalDateTime autoDownloadAfter;
+  private Boolean played;
   private LocalDateTime createdAt;
 
   @TableField(exist = false)
