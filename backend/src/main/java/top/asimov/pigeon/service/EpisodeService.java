@@ -72,11 +72,11 @@ public class EpisodeService {
     return storageProperties.isS3Mode();
   }
 
-  public Page<Episode> episodePage(String feedId, Page<Episode> page, String search, String sort, String filter) {
+  public Page<Episode> episodePage(String feedId, Page<Episode> page, String search, String sort, String filter, Boolean playedFilter) {
     String statusFilter = resolveStatusFilter(filter);
     Channel channel = channelMapper.selectById(feedId);
     if (channel != null) {
-      List<Episode> episodes = listChannelEpisodes(feedId, search, sort, statusFilter);
+      List<Episode> episodes = listChannelEpisodes(feedId, search, sort, statusFilter, playedFilter);
       return paginateVisibleEpisodes(channel, episodes, page);
     }
 
@@ -88,6 +88,12 @@ public class EpisodeService {
     }
     List<Episode> episodes = playlistEpisodeMapper.selectEpisodesByPlaylistIdWithFilters(feedId,
         StringUtils.hasText(search) ? search.trim() : null, statusFilter, sort);
+    if (playedFilter != null) {
+      final boolean wantPlayed = playedFilter;
+      episodes = episodes.stream()
+          .filter(e -> wantPlayed == Boolean.TRUE.equals(e.getPlayed()))
+          .toList();
+    }
     if (episodes.isEmpty()) {
       page.setTotal(0);
       page.setRecords(Collections.emptyList());
@@ -173,7 +179,7 @@ public class EpisodeService {
     return FeedEpisodeVisibilityHelper.filterVisibleEpisodes(playlist, completed);
   }
 
-  private List<Episode> listChannelEpisodes(String feedId, String search, String sort, String statusFilter) {
+  private List<Episode> listChannelEpisodes(String feedId, String search, String sort, String statusFilter, Boolean playedFilter) {
     LambdaQueryWrapper<Episode> queryWrapper = new LambdaQueryWrapper<>();
     queryWrapper.eq(Episode::getChannelId, feedId);
     if (StringUtils.hasText(search)) {
@@ -181,6 +187,9 @@ public class EpisodeService {
     }
     if (statusFilter != null) {
       queryWrapper.eq(Episode::getDownloadStatus, statusFilter);
+    }
+    if (playedFilter != null) {
+      queryWrapper.eq(Episode::getPlayed, playedFilter);
     }
     boolean oldestFirst = "oldest".equalsIgnoreCase(sort);
     queryWrapper.orderBy(true, oldestFirst, Episode::getPublishedAt);

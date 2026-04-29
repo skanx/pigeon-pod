@@ -472,6 +472,7 @@
   "notification_webhook_test_success": "Webhook de teste enviado com sucesso.",
   "notification_config_saved": "A configuração de notificações foi salva.",
   "played": "Ouvido",
+  "unplayed": "Não ouvido",
   "mark_as_played": "Marcar como ouvido",
   "mark_as_unplayed": "Marcar como não ouvido",
   "episode_mark_played_failed": "Falha ao atualizar o estado de reprodução"

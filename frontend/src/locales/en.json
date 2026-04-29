@@ -484,6 +484,7 @@
   "notification_webhook_test_success": "Test webhook sent successfully.",
   "notification_config_saved": "Notification configuration saved.",
   "played": "Played",
+  "unplayed": "Unplayed",
   "mark_as_played": "Mark as played",
   "mark_as_unplayed": "Mark as unplayed",
   "episode_mark_played_failed": "Failed to update played status"

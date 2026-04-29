@@ -43,9 +43,16 @@ public class EpisodeController {
       @RequestParam(required = false) String search,
       @RequestParam(defaultValue = "default") String sort,
       @RequestParam(defaultValue = "all") String filter) {
+    Boolean playedFilter = resolvePlayedFilter(filter);
     Page<Episode> episodeList = episodeService.episodePage(feedId, new Page<>(page, size),
-        search, sort, filter);
+        search, sort, filter, playedFilter);
     return SaResult.data(episodeList);
+  }
+
+  private static Boolean resolvePlayedFilter(String filter) {
+    if ("played".equalsIgnoreCase(filter)) return Boolean.TRUE;
+    if ("unplayed".equalsIgnoreCase(filter)) return Boolean.FALSE;
+    return null;
   }
 
   @DeleteMapping("/{id}")

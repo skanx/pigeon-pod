@@ -472,6 +472,7 @@
   "notification_webhook_test_success": "テスト Webhook を送信しました。",
   "notification_config_saved": "通知設定を保存しました。",
   "played": "再生済み",
+  "unplayed": "未再生",
   "mark_as_played": "再生済みにする",
   "mark_as_unplayed": "未再生にする",
   "episode_mark_played_failed": "再生状態の更新に失敗しました"

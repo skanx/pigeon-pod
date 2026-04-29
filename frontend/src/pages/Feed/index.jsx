@@ -910,9 +910,11 @@ const FeedDetail = () => {
           data={[
             { value: 'all', label: t('all', { defaultValue: 'All' }) },
             { value: 'downloaded', label: t('downloaded', { defaultValue: 'Downloaded' }) },
+            { value: 'played', label: t('played') },
+            { value: 'unplayed', label: t('unplayed', { defaultValue: 'Unplayed' }) },
           ]}
           allowDeselect={false}
-          w={100}
+          w={120}
           style={{ flexShrink: 0 }}
         />
       </Flex>
@@ -953,9 +955,11 @@ const FeedDetail = () => {
         data={[
           { value: 'all', label: t('all', { defaultValue: 'All' }) },
           { value: 'downloaded', label: t('downloaded', { defaultValue: 'Downloaded' }) },
+          { value: 'played', label: t('played') },
+          { value: 'unplayed', label: t('unplayed', { defaultValue: 'Unplayed' }) },
         ]}
         allowDeselect={false}
-        w={125}
+        w={140}
       />
     </Group>
   );

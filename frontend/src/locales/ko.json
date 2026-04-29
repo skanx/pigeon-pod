@@ -472,6 +472,7 @@
   "notification_webhook_test_success": "테스트 Webhook을 성공적으로 보냈습니다.",
   "notification_config_saved": "알림 설정이 저장되었습니다.",
   "played": "재생됨",
+  "unplayed": "미재생",
   "mark_as_played": "재생됨으로 표시",
   "mark_as_unplayed": "미재생으로 표시",
   "episode_mark_played_failed": "재생 상태 업데이트에 실패했습니다"

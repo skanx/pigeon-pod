@@ -482,6 +482,7 @@
   "notification_webhook_test_success": "测试 Webhook 发送成功。",
   "notification_config_saved": "通知配置已保存。",
   "played": "已播放",
+  "unplayed": "未播放",
   "mark_as_played": "标记为已播放",
   "mark_as_unplayed": "标记为未播放",
   "episode_mark_played_failed": "更新播放状态失败"

@@ -472,6 +472,7 @@
   "notification_webhook_test_success": "Webhook de test envoyé avec succès.",
   "notification_config_saved": "La configuration des notifications a été enregistrée.",
   "played": "Lu",
+  "unplayed": "Non lu",
   "mark_as_played": "Marquer comme lu",
   "mark_as_unplayed": "Marquer comme non lu",
   "episode_mark_played_failed": "Échec de la mise à jour du statut de lecture"
