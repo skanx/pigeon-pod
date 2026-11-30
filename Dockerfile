@@ -25,7 +25,7 @@ RUN apk add --update --no-cache \
     py3-pip \
     sqlite \
     deno \
-    && pip3 install --no-cache-dir "yt-dlp[default,curl-cffi]"
+    && pip3 install --no-cache-dir "yt-dlp[default,curl-cffi]" bgutil-ytdlp-pot-provider
 RUN mkdir -p /data/logs /tmp/pigeon-pod
 
 WORKDIR /app
