@@ -25,12 +25,15 @@ RUN apk add --update --no-cache \
     py3-pip \
     sqlite \
     deno \
-    && pip3 install --no-cache-dir "yt-dlp[default,curl-cffi]" bgutil-ytdlp-pot-provider
+    git \
+    && pip3 install --no-cache-dir "yt-dlp[default,curl-cffi]"
 RUN mkdir -p /data/logs /tmp/pigeon-pod
 
 WORKDIR /app
 COPY --from=backend-build /app/target/*.jar app.jar
 COPY scripts/ /app/scripts/
+# bgutil PO token provider in script mode: plugin and script installed at the same version
+RUN chmod +x /app/scripts/install-bgutil.sh && /app/scripts/install-bgutil.sh
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
